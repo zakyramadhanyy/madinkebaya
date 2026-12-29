@@ -464,7 +464,7 @@ body:has(.header.is-stuck:not(.is-hidden)) .k-filters { top: 84px; }
   .k-dialog { width: 100vw; height: 100dvh; max-height: none; }
   .k-detail { grid-template-columns: minmax(0, 1fr); }
   .k-photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .k-photos img, .k-photos img:not(:first-child) { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .k-photos img, .k-photos img:not(:first-child) { flex: 0 0 86%; min-width: 0; height: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; }
   .k-photos img:only-child { flex-basis: 100%; }
   .k-close { position: fixed; }
   .k-text { position: static; padding-bottom: 0; }
@@ -475,6 +475,70 @@ body:has(.header.is-stuck:not(.is-hidden)) .k-filters { top: 84px; }
   .cta-points { flex-direction: column; }
   .btn-large { width: 100%; padding-left: 18px; justify-content: space-between; }
   .footer-legal { flex-direction: column; align-items: flex-start; }
+}
+
+/* Ponsel: ritme lebih rapat, tombol selebar layar, area sentuh minimal 44px */
+@media (max-width: 767px) {
+  :root { --section-y: 72px; --group: 40px; --element: 28px; }
+  :is(.hero-intro, .gallery-info, .footer-contact, .menu-overlay, .k-more) > .btn { width: 100%; min-height: 52px; padding-left: 16px; padding-right: 10px; justify-content: space-between; }
+  .slider-nav button + button { margin-left: 0; }
+  .slider-nav { top: -47px; } /* sejajar label, supaya tidak menabrak isi slide */
+
+  .menu-overlay { gap: 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .menu-links { gap: 0; font-size: 2rem; }
+  .menu-links a { padding-block: 14px; border-bottom: 1px solid var(--maroon-line); }
+
+  /* Logo M sejajar dengan nama gallery */
+  .gallery-info, .visit-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px 16px; }
+  .gallery-info > :not(.avatar, .avatar + div), .visit-body > p { grid-column: 1 / -1; }
+  :is(.gallery-info, .visit-body) .avatar { width: 60px; height: 60px; }
+  :is(.gallery-info, .visit-body) .avatar svg { width: 30px; }
+
+  /* Acara: judul dan nomor sebaris, satu garis pemisah saja */
+  .frame { aspect-ratio: 4 / 3; }
+  .case { gap: 20px; }
+  .case-text { max-width: none; gap: 12px; }
+  .case-text > .rule { display: none; }
+  .case-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
+  .case-head .tag { grid-area: 1 / 2; margin: 0; }
+  .case-head .h3 { grid-area: 1 / 1; }
+  .case-head > .label:last-child { grid-column: 1 / -1; }
+  .case-head > .label:last-child, .gallery-info .label { letter-spacing: 0.04em; }
+  .case-text > .label { margin-top: 8px; }
+  .case-text > .label + .body { margin-top: -6px; }
+  .link-out { margin-top: 0; }
+
+  /* Langkah: nomor di kiri, isi di kanan */
+  .step { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; gap: 8px 12px; }
+  .step .big { margin: 0; font-size: 2rem; }
+  .step .body { grid-column: 2; }
+
+  .tab-title button { padding-block: 18px; }
+  .tab-title svg { width: 24px; height: 20px; }
+  .faq summary { min-height: 60px; padding-block: 14px; }
+  .faq summary .h4 { text-wrap: balance; }
+  .faq summary svg { width: 18px; height: 18px; }
+
+  .footer-body { gap: 28px; padding-block: 16px 24px; }
+  .footer-cols { row-gap: 0; }
+  .footer-cols ul { gap: 0; }
+  .footer-cols li { padding: 0; }
+  .footer-cols li a, .footer-contact > .h4 { display: flex; align-items: center; min-height: 52px; }
+  .footer-contact { gap: 8px; margin-top: 24px; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Katalog: filter ikut bersembunyi bersama header saat menggulir ke bawah */
+  .k-head { row-gap: 16px; }
+  .k-section .container > .rule { display: none; }
+  .k-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding-block: 8px; }
+  .k-group:first-child { grid-column: 1 / -1; }
+  .k-reset { margin: 0 var(--margin-x) 0 12px; }
+  body:has(.header.is-hidden) .k-filters:not(:has(:focus-visible)) { top: -160px; }
+  .k-bar { padding-bottom: 4px; }
+  .k-sort select { field-sizing: content; }
+  .k-more { gap: 12px; }
+  .k-more > .small { text-align: center; }
+  .k-text { gap: 20px; }
 }
 
 @media (max-width: 389px) {

@@ -300,12 +300,19 @@
     if (!tabs) return;
     const items = $$('.tab', tabs);
     const hoverable = matchMedia('(min-width: 1025px) and (hover: hover)');
+    const stacked = matchMedia('(max-width: 1024px)');
     const select = i => items.forEach((item, j) => {
       item.classList.toggle('is-active', i === j);
       $('button', item).setAttribute('aria-expanded', String(i === j));
     });
     items.forEach((item, i) => {
-      $('button', item).addEventListener('click', () => select(i));
+      $('button', item).addEventListener('click', e => {
+        if (stacked.matches && item.classList.contains('is-active')) return void select(-1);
+        /* Panel di atasnya menutup: jaga judul yang disentuh tetap di tempat */
+        const button = e.currentTarget, top = button.getBoundingClientRect().top;
+        select(i);
+        if (stacked.matches) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
       $('.tab-title', item).addEventListener('mouseenter', () => { if (hoverable.matches) select(i); });
     });
     select(0);
